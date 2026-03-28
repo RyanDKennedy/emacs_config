@@ -21,6 +21,9 @@
 	    (if (file-exists-p "/mnt/T7/due.org")
 		(find-file "/mnt/T7/due.org"))))
 
+(setq initial-scratch-message "\n\n")
+(setq initial-major-mode 'org-mode)
+
 
 ;; Package Manager
 (require 'package)
@@ -44,7 +47,9 @@
 ;; (global-display-line-numbers-mode t)
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 (dolist(mode '(org-mode-hook
-	       term-mode-hook
+	       prog-mode-hook))
+  (add-hook mode (lambda () (display-line-numbers-mode 1))))
+(dolist(mode '(term-mode-hook
 	       eshell-mode-hook
 	       shell-mode-hook))
   (add-hook mode (lambda () (display-line-numbers-mode 0))))
@@ -77,11 +82,11 @@
 (setq-default lsp-enable-on-type-formatting nil)
 
 ;; LSP Java Integration
-(use-package lsp-java)
-(add-hook 'java-mode-hook #'lsp)
-(setq lsp-java-jdt-download-url  "https://download.eclipse.org/jdtls/milestones/0.57.0/jdt-language-server-0.57.0-202006172108.tar.gz")
+;; (use-package lsp-java)
+;; (add-hook 'java-mode-hook #'lsp)
+;; (setq lsp-java-jdt-download-url  "https://download.eclipse.org/jdtls/milestones/0.57.0/jdt-language-server-0.57.0-202006172108.tar.gz")
 
-; LSP-UI
+;; LSP-UI
 (use-package lsp-ui
   :config
   (setq lsp-ui-sideline-show-diagnostics t))
@@ -89,10 +94,10 @@
 (global-set-key (kbd "C-c k") 'lsp-ui-doc-glance)
 
 ;; lsp ts-ls config
-(setenv "PATH" (concat (getenv "PATH") ":/home/kenne/.config/nvm/versions/node/v20.18.0/bin"))
-(add-to-list 'exec-path "/home/kenne/.config/nvm/versions/node/v20.18.0/bin")
-(setq lsp-javascript-format-place-open-brace-on-new-line-for-control-blocks t)
-(setq lsp-javascript-format-place-open-brace-on-new-line-for-functions t)
+;; (setenv "PATH" (concat (getenv "PATH") ":/home/kenne/.config/nvm/versions/node/v20.18.0/bin"))
+;; (add-to-list 'exec-path "/home/kenne/.config/nvm/versions/node/v20.18.0/bin")
+;; (setq lsp-javascript-format-place-open-brace-on-new-line-for-control-blocks t)
+;; (setq lsp-javascript-format-place-open-brace-on-new-line-for-functions t)
 
 ;; Ivy - Nice Completion & UI Changes
 (use-package ivy
@@ -113,7 +118,9 @@
 
 (use-package flycheck
   :ensure t
-  :init (global-flycheck-mode))
+  ;; :init (global-flycheck-mode))
+)
+(add-hook 'prog-mode-hook (lambda () (flycheck-mode)))
 
 ;; (use-package rust-mode)
 
@@ -124,7 +131,7 @@
   :config
   (setq which-key-idle-delay 0.3))
 
-; Company - code autocompletion
+;; Company - code autocompletion
 (use-package company)
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
@@ -332,13 +339,14 @@
 
 ;; Makes ace window work with html-mode
 (add-hook 'html-mode-hook
-          (lambda ()
-            (keymap-set html-mode-map "M-o b" nil)
-            (keymap-set html-mode-map "M-o d" nil)
-            (keymap-set html-mode-map "M-o i" nil)
-            (keymap-set html-mode-map "M-o l" nil)
-            (keymap-set html-mode-map "M-o o" nil)
-            (keymap-set html-mode-map "M-o e" nil)
+           (lambda ()
+            ;; (keymap-set html-mode-map "M-o b" nil)
+            ;; (keymap-set html-mode-map "M-o d" nil)
+            ;; (keymap-set html-mode-map "M-o i" nil)
+            ;; (keymap-set html-mode-map "M-o l" nil)
+            ;; (keymap-set html-mode-map "M-o o" nil)
+            ;; (keymap-set html-mode-map "M-o u" nil)
+            ;; (keymap-set html-mode-map "M-o M-o" nil)
             (keymap-set html-mode-map "M-o" 'ace-window)))
 
 ;; (eval-after-load 'neotree #'adwaita-dark-theme-neotree-configuration-enable)
