@@ -334,6 +334,7 @@
 
 
 ;; Ace window config - window switcher
+(use-package ace-window)
 (global-set-key (kbd "M-o") 'ace-window)
 (setq aw-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l))
 ;; (ace-window-display-mode) ;; not compatible with "mood line"
